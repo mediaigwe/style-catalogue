@@ -65,7 +65,7 @@ input{display:block;width:100%;min-height:48px;margin-top:6px;font:500 17px Inte
 .live{position:fixed;left:-99px;width:1px;height:1px;overflow:hidden}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}}
 </style></head><body>
-<header class="band slate"><div class="in"><h1>Editing style catalogue</h1><p>Every look we have built or studied. Find the one you want, copy its line, and send it with your clip.</p>
+<header class="band slate"><div class="in"><h1>Editing style catalogue</h1><p>Every look we have built or studied. Find the one you want, copy its line, and send it with your clip. <span id="when"></span></p>
 <div class="fan" id="fan"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav></div></header>
 
@@ -89,6 +89,7 @@ const C=window.CATALOGUE,spec=o=>`<dl>${Object.entries(o||{}).map(([a,b])=>`<div
 ask=n=>`Edit this in ${/style$/i.test(n)?n:`the ${n} style`}.`,main=C.styles.filter(s=>s.featured),rest=C.styles.filter(s=>!s.featured),
 rowsOf=(a,b=-1)=>a.map(r=>`<tr>${r.map((c,i)=>`<td>${i==b?`<b>${c}</b>`:c}</td>`).join('')}</tr>`).join('');
 $('fan').innerHTML=C.styles.filter(s=>s.cover).slice(0,5).map(s=>`<a href="#${s.id}"><img src="img/${s.cover}.jpg" alt="">${s.name}</a>`).join('');
+$('when').textContent='Updated '+new Date(C.updated+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.';
 $('nav').innerHTML=[...main.map(s=>[s.id,s.name.replace(/ Style$/,'')]),['which','Which one to use'],['others','Other styles'],['captions','Try your line'],['blocks','Building blocks']].map(([i,n])=>`<a href="#${i}">${n}</a>`).join('')+'<a href="picker.html">Style picker</a>';
 $('featured').innerHTML=main.map(s=>`<section class="band ${s.theme||'char'}" id="${s.id}"><div class="in"><div class="top"><div><h2>${s.name}</h2><p class="meta">${s.code?`Code ${s.code}. `:''}${s.status}</p></div><button data-ask="${ask(s.name)}">Copy “${ask(s.name).slice(0,-1)}”</button></div><p>${s.blurb}</p>
 <div class="two">${s.anatomy?`<div class="anat"><img src="img/${s.anatomy.img}.jpg" alt="${s.name} frame with its parts labelled">${s.anatomy.labels.map(([y,a,b])=>`<div style="top:${y}%"><b>${a}</b>${b}</div>`).join('')}</div>`:''}${spec(s.spec)}</div>

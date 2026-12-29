@@ -1,6 +1,5 @@
 // Made by learn.mjs from styles.json. Edit that file, not this one.
 window.CATALOGUE={
- "updated": "2026-12-29",
  "styles": [
   {
    "id": "zeph",
@@ -544,5 +543,6 @@ window.CATALOGUE={
    "PM19",
    "Three-corner framework triangle"
   ]
- ]
+ ],
+ "updated": "2026-12-29"
 };
