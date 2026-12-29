@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Style picker</title>
+<meta name="claude:search" content="A picker for building a video editing request. Choose one main style, tap extra building blocks shown as small sketches, and copy the finished sentence. Also a style menu or edit order form.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2);font-weight:400 500}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2);font-weight:600 700}
+@font-face{font-family:'Inter Tight';src:url(fonts/intertight-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181a);--ink:light-dark(#14181a,#f3f5f5);--dim:light-dark(#4d585c,#b1bcc0);--line:light-dark(#d5dbdd,#343d41);--on:light-dark(#ad0002,#ff6b66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Inter,system-ui,sans-serif;padding-bottom:190px;overflow-x:clip}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.slate{background:#34474f;color:#fff}a{color:inherit}
+h1,h2{font-family:'Inter Tight',Inter,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:0}h1{font-size:clamp(34px,5vw,50px)}h2{font-size:30px}p{margin:10px 0 0;max-width:66ch}
+.grid{display:grid;gap:14px;margin-top:20px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+button{font:600 15px/1.3 Inter,sans-serif;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #ff8a86;outline-offset:3px}
+.card{background:none;border:2px solid var(--line);border-radius:12px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:8px}.card[aria-pressed=true]{border-color:var(--on);box-shadow:0 0 0 2px var(--on)}
+.card img,.card>svg,.card .m9{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:7px;display:block}.card small{font-weight:500;font-size:14px;color:var(--dim)}
+.m9{container-type:inline-size;position:relative;overflow:hidden;color:#fff;font-family:'Inter Tight';letter-spacing:-.04em;line-height:1}.m9>*{position:absolute}.m9 svg{position:absolute;left:0;bottom:0;width:100%}.se{font:italic 1.1em/1 'Instrument Serif'}
+.order{position:fixed;inset:auto 0 0;background:#17191d;color:#fff;padding:14px max(5vw,16px)}.order .in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}.order output{flex:1 1 260px;font-size:17px}
+.order button{min-height:44px;border-radius:22px;padding:0 20px;border:1px solid #fff;background:#fff;color:#14181a}.order button+button{background:none;color:#fff}
+.r{fill:#5b6c73}.f{fill:#26323a}.o{stroke:#5b6c73;stroke-width:1}.wh{fill:#fff}.a{fill:#f2e27a}.y{fill:#f4e36b}.i{fill:#14181a}.d{fill:#14181a}.off{fill:#ececf1}.m{fill:#b9c2c6}.m2{fill:#56636a}.x{fill:#c4060a}.g{fill:#35a85c}.c1{fill:#3a8fd8}.c2{fill:#e6a92f}.c3{fill:#e2633d}
+.st{stroke:#cfd6d9;stroke-width:.5}.sk{stroke:#fff;stroke-width:1.2}.sw{stroke:#fff;stroke-width:1}.sg{stroke:#35a85c;stroke-width:1.6}
+</style></head><body>
+<header class="band slate"><div class="in"><h1>Style picker</h1><p>Choose one main style, add any pieces you like, then copy the line and send it with your clip.</p><p><a href="index.html">Back to the full catalogue</a></p></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="sksh"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity=".3"/></filter><linearGradient id="skig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9b03c"/><stop offset=".5" stop-color="#e0356b"/><stop offset="1" stop-color="#7a3cc8"/></linearGradient><marker id="skah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#fff"/></marker></defs></svg>
+<section class="band"><div class="in"><h2>Main style</h2><div class="grid" id="base"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Extra pieces</h2><p>Two to four is usually plenty.</p><div class="grid" id="more"></div></div></section>
+<div class="order"><div class="in"><output id="line"></output><div><button id="copy">Copy</button> <button id="clear">Clear</button></div></div></div>
+<script src="styles.js"></script><script src="mocks.js"></script><script>window.STYLES={cats:[]};window.SKETCH={}</script><script src="pm-codes.js"></script>
+<script>{
+const $=i=>document.getElementById(i),C=window.CATALOGUE,ready=C.styles.filter(s=>s.ready!==false);
+const codes=window.STYLES.cats.flatMap(c=>c.items).filter(x=>C.blocks.some(([b])=>b===x.code)),first=ready.find(s=>s.featured)||ready[0];
+let base=first.id,extra=[];
+try{const o=JSON.parse(localStorage.getItem('style-picker')||'{}');if(ready.some(s=>s.id===o.base))base=o.base;extra=(o.extra||[]).filter(c=>codes.some(x=>x.code===c))}catch{}
+$('base').innerHTML=ready.map(s=>{const p=s.cover||s.pics?.[0],m=!p&&window.MOCKS?.[s.id];const d=document.createElement('div');if(m)d.innerHTML=m();return `<button class="card" data-base="${s.id}">${p?`<img src="img/${p}.jpg" alt="">`:d.firstElementChild?.outerHTML||''}${s.name}</button>`}).join('');
+$('more').innerHTML=codes.map(x=>`<button class="card" data-code="${x.code}"><svg viewBox="0 0 90 160" aria-hidden="true">${window.SKETCH[x.code]}</svg>${x.code} ${x.name}<small>${x.what.split(/(?<=[.:])\s/)[0].replace(/:$/,'.')}</small></button>`).join('');
+const text=()=>{const n=ready.find(s=>s.id===base).name,l=extra.length>1?extra.slice(0,-1).join(', ')+' and '+extra.at(-1):extra[0];return `Edit this in ${/style$/i.test(n)?n:`the ${n} style`}${l?` with ${l}`:''}.`};
+const show=()=>{document.querySelectorAll('[data-base]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.base===base));document.querySelectorAll('[data-code]').forEach(b=>b.setAttribute('aria-pressed',extra.includes(b.dataset.code)));$('line').textContent=text();try{localStorage.setItem('style-picker',JSON.stringify({base,extra}))}catch{}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-base],[data-code]');if(!b)return;if(b.dataset.base)base=b.dataset.base;else{const c=b.dataset.code;extra=extra.includes(c)?extra.filter(x=>x!==c):[...extra,c]}show()});
+$('clear').onclick=()=>{base=first.id;extra=[];show()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('copy').textContent='Copied'}catch{$('copy').textContent='Select the line above'}setTimeout(()=>$('copy').textContent='Copy',2000)};
+show();
+}</script></body></html>
