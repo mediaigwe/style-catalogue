@@ -17,8 +17,9 @@ window.CATALOGUE={
     "Movement": "Words fade in one by one on the voice. A light flash marks each big moment.",
     "Big words": "Small line, HUGE CAPS, small line. Only 4 to 6 times in a video.",
     "Pictures": "Drawn scenes, route map, clock, progress bar. B-roll for 1 to 2 seconds on the exact word, full screen or framed over a dimmed speaker.",
-    "Sound": "Calm music (Serene View) well under the voice, real sounds such as a siren or sprinkler, and a cleaned voice with fuller bass.",
+    "Sound": "Calm music (Serene View) well under the voice, real sounds such as a siren or sprinkler, and a loud, clean voice with fuller bass.",
     "Ending": "Last shot dims. “Follow” in italic, handle below.",
+    "Adverts (trial)": "A narrator in 2 to 4 places over full-screen b-roll that matches the audience, a louder spoken call to action, and a booking card at the end.",
     "Always": "Label stock footage that could pass for the real event."
    },
    "anatomy": {
@@ -544,5 +545,5 @@ window.CATALOGUE={
    "Three-corner framework triangle"
   ]
  ],
- "updated": "2026-12-29"
+ "updated": "2027-01-01"
 };
